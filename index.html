@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMK 스마트 국기게양대 도입 제안</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link.active, .nav-link-mobile.active {
+            color: #2563eb; 
+            font-weight: 700;
+            border-bottom: 2px solid #2563eb;
+        }
+        .nav-link, .nav-link-mobile {
+            transition: all 0.2s ease-in-out;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link-mobile.active {
+            background-color: #eff6ff; /* blue-50 for mobile active state */
+            border-bottom: none; /* remove border-bottom for cleaner mobile look */
+        }
+        /* Responsive video container for 16:9 aspect ratio */
+        .video-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+            height: 0;
+            margin-top: 0.5rem; 
+            margin-bottom: 0.5rem; 
+            border-radius: 0.5rem;
+        }
+        .video-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+        }
+    </style>
+    <!-- Chosen Palette: Professional Blue & Warm Gray (bg-gray-50, text-gray-800, accent-blue-600) -->
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-md w-full fixed top-0 left-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-xl text-blue-600">동신물산 EMK</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#hero" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">제안 개요</a>
+                    <a href="#problem" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">핵심 문제</a>
+                    <a href="#solution" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">EMK 솔루션</a>
+                    <a href="#video-demo" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">작동 영상</a>
+                    <a href="#comparison" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">기술 비교</a>
+                    <a href="#market" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">시장성</a>
+                    <a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600">도입 문의</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-expanded="false">
+                        <span class="sr-only">메뉴 열기</span>
+                        <!-- Hamburger Icon -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Close Icon -->
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#hero" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">제안 개요</a>
+                <a href="#problem" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">핵심 문제</a>
+                <a href="#solution" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">EMK 솔루션</a>
+                <a href="#video-demo" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">작동 영상</a>
+                <a href="#comparison" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">기술 비교</a>
+                <a href="#market" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">시장성</a>
+                <a href="#contact" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">도입 문의</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- Section 1: Hero -->
+        <section id="hero" class="bg-white flex items-center justify-center pt-24 pb-32 md:pt-32 md:pb-40 px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                    EMK 스마트 국기게양대 도입 제안
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-600">
+                    기관의 위상을 높이는 차세대 플래그 시스템
+                </p>
+                <p class="mt-8 max-w-2xl mx-auto text-lg text-gray-500">
+                    본 제안서는 기존 국기게양대의 고질적인 문제점을 해결하고,<br>기관의 상징성을 제고하며, 운영 효율성을 극대화할 수 있는 동신물산 EMK의<br>혁신적인 스마트 국기게양대 도입을 공식적으로 제안합니다.
+                </p>
+                <a href="#problem" class="mt-10 inline-block bg-blue-600 text-white font-bold text-lg px-8 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                    핵심 문제점 확인하기
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2: Problem -->
+        <section id="problem" class="py-16 md:py-24 px-4 bg-gray-100">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">
+                    기존 국기게양대의 3가지 근본적 한계
+                </h2>
+                <p class="mt-4 text-lg text-center text-gray-600 max-w-3xl mx-auto">
+                    현재 운영 중인 대다수의 국기게양대는 기술적 한계로 인해 기관의 이미지 훼손,<br>소음 공해, 운영 비효율성이라는 심각한 문제점을 안고 있습니다.
+                </p>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Problem 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                        <div class="flex items-center justify-center h-16 w-16 bg-red-100 text-red-600 rounded-full text-3xl font-bold">
+                            1
+                        </div>
+                        <h3 class="mt-6 text-2xl font-bold text-gray-900">국가 상징 존엄성 훼손</h3>
+                        <p class="mt-4 text-gray-600">
+                            바람에 국기가 기둥에 휘감기고 꼬이는 현상이 빈번하게 발생합니다.<br>이는 국기 훼손 및 오염으로 이어져 기관의 이미지를 실추시키고 잦은 교체 비용을 유발합니다.
+                        </p>
+                    </div>
+                    <!-- Problem 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                        <div class="flex items-center justify-center h-16 w-16 bg-yellow-100 text-yellow-600 rounded-full text-3xl font-bold">
+                            2
+                        </div>
+                        <h3 class="mt-6 text-2xl font-bold text-gray-900">시설 미관 저해 및 소음 공해</h3>
+                        <p class="mt-4 text-gray-600">
+                            승하강 와이어가 외부에 노출되어 미관을 <br>해치며, 강풍 시 기둥에 부딪혀 발생하는 <br>날카로운 '울림' 소음은 24시간 소음 공해를 유발하여 심각한 민원의 대상이 됩니다.
+                        </p>
+                    </div>
+                    <!-- Problem 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                        <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-blue-600 rounded-full text-3xl font-bold">
+                            3
+                        </div>
+                        <h3 class="mt-6 text-2xl font-bold text-gray-900">복잡한 유지관리 및 비효율</h3>
+                        <p class="mt-4 text-gray-600">
+                            수동으로 국기를 게양하고, 꼬임 현상을 해결하기 위해 수시로 인력이 투입되어야 합니다.<br>노출된 부품은 잦은 고장과 부식을 유발하여 유지보수 비용과 행정력을 낭비시킵니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Solution -->
+        <section id="solution" class="py-16 md:py-24 px-4 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-600">
+                    혁신적 솔루션: EMK 스마트 국기게양대
+                </h2>
+                <p class="mt-4 text-lg text-center text-gray-600 max-w-3xl mx-auto">
+                    동신물산 EMK의 스마트 국기게양대는 40년 노하우와 독자적인 특허 기술(10-2501605)을 바탕으로<br>앞서 제기된 모든 문제점을 완벽하게 해결합니다.
+                </p>
+                <div class="mt-16 text-center">
+                    <p class="text-2xl font-bold text-gray-800">
+                        핵심 콘셉트:
+                        <span class="block text-3xl text-blue-600 mt-2">"풍향에 따라 360도 회전하는 스마트 국기봉"</span>
+                    </p>
+                </div>
+                
+                <!-- Patent Image Insertion (특허증 이미지) - 특허증 문서 미리보기 -->
+                <div class="mt-8 max-w-lg mx-auto p-4 bg-gray-50 rounded-lg shadow-xl border border-gray-200">
+                    <h3 class="text-xl font-bold text-center text-gray-900 mb-4">
+                        ✅ 독자적인 특허 기술 인증 (제 10-2501605 호)
+                    </h3>
+                    
+                    <!-- 특허증 문서의 미리보기 iframe -->
+                    <div class="video-responsive mb-4 shadow-md rounded-lg" style="padding-bottom: 75%; height: 0;">
+                        <iframe width="100%" height="100%" src="https://drive.google.com/file/d/1qikQ3k1t1Kv6YcN_MeYZxoCNsTl_NT_1/preview" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center pt-2">
+                        <p class="text-gray-700 text-base mb-3 text-center">
+                            특허증 원본은 아래 버튼을 클릭하여 확인해 주세요.
+                        </p>
+                        <a href="https://drive.google.com/file/d/1qikQ3k1t1Kv6YcN_MeYZxoCNsTl_NT_1/view?usp=drive_link" target="_blank" class="inline-block bg-blue-600 text-white font-bold text-base px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                            원본 특허증 페이지로 이동
+                        </a>
+                    </div>
+
+                    <p class="mt-4 text-center text-sm text-gray-500">
+                        발명의 명칭: 풍향에 따라 회전하는 풍향기 및 국기게양대
+                    </p>
+                </div>
+                <!-- End Patent Image Insertion -->
+                
+                <h3 class="mt-20 text-2xl font-bold text-center text-gray-900">스마트 게양대의 3대 핵심 가치</h3>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg border-l-4 border-blue-500">
+                        <h4 class="text-xl font-bold text-blue-600">1. 국가 상징의 존엄성 유지</h4>
+                        <p class="mt-3 text-gray-600">국기 꼬임을 원천적으로 방지하여 언제나 <br>깨끗하고 힘차게 펄럭이는 국기의 모습을 <br>유지합니다.</p>
+                    </div>
+                    <!-- Modified: Removed <br> from the internal sentence structure -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg border-l-4 border-blue-500">
+                        <h4 class="text-xl font-bold text-blue-600">2. 시설물의 미관 및 정숙성 향상</h4>
+                        <p class="mt-3 text-gray-600">와이어 내장형 설계로 깔끔한 외관을 구현<br>하고, 강풍에도 소음이 전혀 발생하지 않는 환경을 조성합니다.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg border-l-4 border-blue-500">
+                        <h4 class="text-xl font-bold text-blue-600">3. 관리 편의성 극대화</h4>
+                        <p class="mt-3 text-gray-600">원격 및 자동 승하강 기능으로 운영을 간소화하고, 뛰어난 내구성으로 유지보수 부담을 획기적으로 줄입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3.5: Video Demo (Updated to 4 videos) -->
+        <section id="video-demo" class="py-16 md:py-24 px-4 bg-gray-100">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">
+                    ✨ EMK 스마트 게양대 작동 영상 시연
+                </h2>
+                <p class="mt-4 text-lg text-center text-gray-600 max-w-3xl mx-auto">
+                    혁신적인 360도 자동 회전 및 원격 승하강 기능, 그리고 실제 설치 사례까지<br>총 4가지 주요 작동 영상을 직접 확인해 보세요.
+                </p>
+                
+                <!-- 4 Videos in a 2x2 Grid -->
+                <div class="mt-16 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Video 1: 전반적인 작동 모습 (General Operation) -->
+                    <div class="bg-white p-4 rounded-lg shadow-xl">
+                        <h3 class="text-xl font-bold text-blue-600 mb-2 text-center">1. 전반적인 작동 모습</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">국기 게양/강하 및 360도 회전 시연</p>
+                        <!-- Clickable placeholder to open YouTube in new tab -->
+                        <a href="https://youtube.com/shorts/QTGhq-1wEGw?si=coawjKJwSBA198QR" target="_blank" class="video-responsive shadow-lg rounded-lg block cursor-pointer">
+                            <div class="absolute inset-0 bg-gray-900 flex flex-col items-center justify-center text-white p-4 transition duration-300 hover:bg-gray-700">
+                                <svg class="w-12 h-12 text-red-500 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+                                <p class="mt-2 text-xl font-bold text-red-400"> 영상을 재생하려면 클릭하세요!</p>
+                                <p class="mt-1 text-sm text-gray-300">YouTube 링크로 이동</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Video 2: 작동 기본 모습 (Basic Operation) -->
+                    <div class="bg-white p-4 rounded-lg shadow-xl">
+                        <h3 class="text-xl font-bold text-blue-600 mb-2 text-center">2. 작동 기본 모습</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">원격 리모컨을 이용한 승하강 기능</p>
+                        <!-- Clickable placeholder to open YouTube in new tab -->
+                        <a href="https://youtube.com/shorts/LkZ80tzIepc?si=fGgPlGAHe4fISZRL" target="_blank" class="video-responsive shadow-lg rounded-lg block cursor-pointer">
+                            <div class="absolute inset-0 bg-gray-900 flex flex-col items-center justify-center text-white p-4 transition duration-300 hover:bg-gray-700">
+                                <svg class="w-12 h-12 text-red-500 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+                                <p class="mt-2 text-xl font-bold text-red-400"> 영상을 재생하려면 클릭하세요!</p>
+                                <p class="mt-1 text-sm text-gray-300">YouTube 링크로 이동</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Video 3: 상부 360° 회전 시연 (Upper Rotation) -->
+                    <div class="bg-white p-4 rounded-lg shadow-xl">
+                        <h3 class="text-xl font-bold text-blue-600 mb-2 text-center">3. 상부 360° 회전 시연</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">국기 꼬임 방지 메커니즘 상세 영상</p>
+                        <!-- Clickable placeholder to open YouTube in new tab -->
+                        <a href="https://youtube.com/shorts/MbKVetXch_0?si=WttH4Fb_e2yioJz7" target="_blank" class="video-responsive shadow-lg rounded-lg block cursor-pointer">
+                            <div class="absolute inset-0 bg-gray-900 flex flex-col items-center justify-center text-white p-4 transition duration-300 hover:bg-gray-700">
+                                <svg class="w-12 h-12 text-red-500 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+                                <p class="mt-2 text-xl font-bold text-red-400"> 영상을 재생하려면 클릭하세요!</p>
+                                <p class="mt-1 text-sm text-gray-300">YouTube 링크로 이동</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Video 4: 용인시청 설치 사례 (Yongin City Hall Installation) -->
+                    <div class="bg-white p-4 rounded-lg shadow-xl">
+                        <h3 class="text-xl font-bold text-blue-600 mb-2 text-center">4. 용인시청 설치 사례</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">실제 공공기관 설치 후 작동 모습</p>
+                        <!-- Clickable placeholder to open YouTube in new tab -->
+                        <a href="https://youtube.com/shorts/eY5wjxfZPpA?si=zX-CKsyEuSJxYSfX" target="_blank" class="video-responsive shadow-lg rounded-lg block cursor-pointer">
+                            <div class="absolute inset-0 bg-gray-900 flex flex-col items-center justify-center text-white p-4 transition duration-300 hover:bg-gray-700">
+                                <svg class="w-12 h-12 text-red-500 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>
+                                <p class="mt-2 text-xl font-bold text-red-400"> 영상을 재생하려면 클릭하세요!</p>
+                                <p class="mt-1 text-sm text-gray-300">YouTube 링크로 이동</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- End 4 Videos -->
+            </div>
+        </section>
+
+        <!-- Section 4: Comparison & Features -->
+        <section id="comparison" class="py-16 md:py-24 px-4 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">
+                    압도적인 기술력 및 성능 비교
+                </h2>
+                <p class="mt-4 text-lg text-center text-gray-600 max-w-3xl mx-auto">
+                    EMK 스마트 국기게양대는 독자적인 특허 기술을 기반으로<br>기존 제품과는 비교할 수 없는 명확한 차별점과 경쟁 우위를 제공합니다.
+                </p>
+
+                <!-- Key Features -->
+                <h3 class="mt-16 text-2xl font-bold text-center text-gray-900">특허 기반 핵심 기능</h3>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <span class="text-4xl">🔄</span>
+                        <h4 class="mt-4 text-xl font-bold">360° 자동 회전</h4>
+                        <p class="mt-2 text-gray-600">풍향에 감응해 상단부가 360° 회전하여 국기 꼬임을 원천적<br>으로 방지합니다.</p>
+                    </div>
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <span class="text-4xl">🔒</span>
+                        <h4 class="mt-4 text-xl font-bold">내장형 와이어</h4>
+                        <p class="mt-2 text-gray-600">와이어 및 구동계를 내부에 배치하여 미관을 향상시키고 소음을 완벽히 차단합니다.</p>
+                    </div>
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <span class="text-4xl">📱</span>
+                        <h4 class="mt-4 text-xl font-bold">원격/자동 승하강</h4>
+                        <p class="mt-2 text-gray-600">버튼 또는 리모컨으로 누구나 손쉽게 국기를 게양/강하하여 인력을 절감합니다.</p>
+                    </div>
+                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <span class="text-4xl">🛡️</span>
+                        <h4 class="mt-4 text-xl font-bold">혁신적 내구성</h4>
+                        <p class="mt-2 text-gray-600">24개 스텐베어링, 19권선 스텐 와이어로 평균 20년 이상 사용 가능합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <h3 class="mt-20 text-2xl font-bold text-center text-gray-900">경쟁 우위 비교 분석</h3>
+                <p class="mt-4 text-lg text-center text-gray-600">
+                    차트의 막대에 마우스를 올리면 세부 항목을 확인할 수 있습니다. (성능 점수: 3점 만점)
+                </p>
+                <div class="mt-8 chart-container bg-gray-100 p-4 rounded-lg shadow-xl">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Market -->
+        <section id="market" class="py-16 md:py-24 px-4 bg-gray-100">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900">
+                    시장 잠재력 및 기대 효과
+                </h2>
+                <p class="mt-4 text-lg text-center text-gray-600 max-w-3xl mx-auto">
+                    안전 규제 강화, 자동화 트렌드 확산 등 거시적 환경 변화는<br>스마트 국기게양대 도입의 필요성을 강력하게 뒷받침하고 있습니다.
+                </p>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">주요 목표 시장 규모 (잠재 시장)</h3>
+                        <p class="mt-2 text-gray-600">
+                            EMK 스마트 국기게양대는 관공서, 학교, 기업, 주거단지 등 방대한 목표 시장을 공략할 수 있습니다.
+                        </p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex items-center text-lg"><span class="w-4 h-4 rounded-full bg-blue-500 mr-3"></span>관공서 및 공공기관: 3,500+ 개소</li>
+                            <li class="flex items-center text-lg"><span class="w-4 h-4 rounded-full bg-teal-500 mr-3"></span>학교 및 교육기관: 12,000+ 개소</li>
+                            <li class="flex items-center text-lg"><span class="w-4 h-4 rounded-full bg-purple-500 mr-3"></span>기업 및 산업 시설: 50,000+ 개소</li>
+                            <li class="flex items-center text-lg"><span class="w-4 h-4 rounded-full bg-orange-500 mr-3"></span>아파트 및 주거단지: 120,000+ 개소</li>
+                            <li class="flex items-center text-lg"><span class="w-4 h-4 rounded-full bg-gray-400 mr-3"></span>군부대 및 보안시설: 600+ 개소</li>
+                        </ul>
+                        <div class="mt-8 p-6 bg-white rounded-lg shadow-inner">
+                            <h4 class="text-xl font-bold text-gray-800">국내 시장 전망</h4>
+                            <p class="mt-2 text-gray-600">국내 국기게양대 시장은 연간 <strong class="text-blue-600">약 1,500억 원</strong> 규모로 추정되며,<br>노후화된 게양대의 교체 수요(약 30% 이상)가 막대한 즉각적인 잠재 시장을 형성하고 있습니다.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Market Chart -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 text-center md:text-left">주요 목표 시장 구성비</h3>
+                        <p class="mt-2 text-gray-600 text-center md:text-left">
+                            차트 조각에 마우스를 올리면 세부 시장 규모를 확인할 수 있습니다.
+                        </p>
+                        <div class="mt-4 chart-container" style="height: 350px; max-height: 400px;">
+                            <canvas id="marketChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits -->
+                <h3 class="mt-20 text-2xl font-bold text-center text-gray-900">도입 기대효과 종합</h3>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-blue-50 p-8 rounded-lg shadow-lg text-center">
+                        <span class="text-4xl">🌟</span>
+                        <h4 class="mt-4 text-xl font-bold text-blue-800">기관 이미지 및 위상 제고</h4>
+                        <p class="mt-2 text-blue-700">언제나 단정하고 힘찬 국기의 모습은<br>기관의 긍정적이고 역동적인 이미지를<br>각인 시킵니다.</p>
+                    </div>
+                    <div class="bg-green-50 p-8 rounded-lg shadow-lg text-center">
+                        <span class="text-4xl">💰</span>
+                        <h4 class="mt-4 text-xl font-bold text-green-800">운영 효율성 및 비용 절감</h4>
+                        <p class="mt-2 text-green-700">자동화된 관리 시스템과 20년 이상의 내구성으로 인력 및 시설 유지보수 예산을 <br>획기적으로 절감합니다.</p>
+                    </div>
+                    <div class="bg-yellow-50 p-8 rounded-lg shadow-lg text-center">
+                        <span class="text-4xl">🛡️</span>
+                        <h4 class="mt-4 text-xl font-bold text-yellow-800">안전성 및 편의성 증대</h4>
+                        <p class="mt-2 text-yellow-700">악천후에도 안정적 운영이 가능하며,<br>관리자의 업무 편의성을 극대화합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Contact -->
+        <section id="contact" class="py-16 md:py-24 px-4 bg-blue-700 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    지금 바로 도입을 검토해주시길 바랍니다.
+                </h2>
+                <p class="mt-4 text-lg text-blue-100 max-w-2xl mx-auto">
+                    동신물산 EMK 스마트 국기게양대는 기존 제품의 모든 한계를 극복한 유일한 솔루션이자,<br>기관의 품격을 높일 최적의 투자입니다.
+                </p>
+                <div class="mt-12 bg-white text-gray-800 rounded-lg shadow-2xl p-8 md:p-12">
+                    <h3 class="text-2xl font-bold">동신물산 EMK: 40년 역사의 신뢰</h3>
+                    <p class="mt-4 text-gray-600">40여 년 제조업 경험을 바탕으로<br>국내 국기게양대 시장을 선도해 온 전문 기업입니다.</p>
+                    
+                    <div class="mt-8 text-left grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <strong class="text-gray-500">회사명</strong>
+                            <p class="text-lg font-semibold">동신물산 EMK</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-500">영업담당</strong>
+                            <p class="text-lg font-semibold">안준형</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-500">대표 전화</strong>
+                            <p class="text-lg font-semibold">031-997-9700</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-500">기술 문의 (9시~18시)</strong>
+                            <p class="text-lg font-semibold">010-8355-3434</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Technical Inquiry (Phone) -->
+                        <div class="flex flex-col items-center">
+                            <h4 class="text-xl font-bold text-blue-600">전화 문의 (9시~18시)</h4>
+                            <p class="mt-3 text-lg text-gray-700 font-medium">010-8355-3434</p>
+                            <a href="tel:01083553434" class="mt-4 inline-block bg-blue-600 text-white font-bold text-base px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                                전화 연결
+                            </a>
+                        </div>
+                        <!-- Email Inquiry -->
+                        <div class="flex flex-col items-center">
+                            <h4 class="text-xl font-bold text-blue-600">이메일 문의 (24시간)</h4>
+                            <p class="mt-3 text-lg text-gray-700 font-medium break-all">ays1107@gmail.com</p>
+                            <a href="mailto:ays1107@gmail.com" class="mt-4 inline-block bg-blue-600 text-white font-bold text-base px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                                메일 보내기
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-12 text-lg text-gray-700">
+                        제품의 혁신성을 직접 확인하실 수 있도록 
+                        <strong class="text-gray-900">제품 시연 또는 현장 실사</strong>를 공식적으로 제안 드립니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-800 text-gray-400 text-center">
+        <p>&copy; 2025 동신물산 EMK. All rights reserved.</p>
+        <p class="mt-1 text-sm">본 문서는 동신물산 EMK의 도입 제안을 위한 대화형 웹페이지입니다.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Toggle
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = menuButton.querySelector('svg:first-child');
+            const closeIcon = menuButton.querySelector('svg:last-child');
+            
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+
+            // Get all navigation links (desktop and mobile)
+            const allNavLinks = document.querySelectorAll('nav a.nav-link, #mobile-menu a.nav-link-mobile');
+
+            // Function to remove 'active' class from all links
+            const removeActiveClass = () => {
+                allNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+            };
+
+            // Enhanced link click handler
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    // 1. Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        menuButton.setAttribute('aria-expanded', 'false');
+                        mobileMenu.classList.add('hidden');
+                        hamburgerIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    }
+                    
+                    // 2. Immediately apply active class (for snappier feedback)
+                    removeActiveClass();
+                    link.classList.add('active');
+
+                    // 3. Smooth scroll to section (default browser behavior will handle this)
+                });
+            });
+
+            // Chart.js: Comparison Chart
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['국기 관리 (꼬임/손상)', '내구성 (수명)', '정숙성 (소음)', '유지관리 편의성'],
+                    datasets: [
+                        {
+                            label: '기존 국기게양대',
+                            data: [1, 2, 1, 1], 
+                            backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'EMK 스마트 국기게양대',
+                            data: [3, 3, 3, 3],
+                            backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 3,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    if (value === 1) return '하';
+                                    if (value === 2) return '중';
+                                    if (value === 3) return '상';
+                                    return '';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '항목별 성능 비교 (3점 만점)',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    let value = context.parsed.y;
+                                    let description = '';
+                                    const category = context.label;
+
+                                    if (category.includes('꼬임')) description = (value === 3) ? '360° 회전으로 원천 방지' : '잦은 꼬임 발생';
+                                    else if (category.includes('내구성')) description = (value === 3) ? '20년 이상 장기 사용 가능' : '잦은 부품 고장 및 부식';
+                                    else if (category.includes('정숙성')) description = (value === 3) ? '소음 완벽 차단(와이어 내장)' : '와이어 충격 소음 발생';
+                                    else if (category.includes('편의성')) description = (value === 3) ? '원격 자동 승하강 가능' : '수동 및 잦은 인력 투입';
+
+                                    if (value === 1) label += `하 (1점): ${description}`;
+                                    else if (value === 2) label += `중 (2점): ${description}`;
+                                    else if (value === 3) label += `상 (3점): ${description}`;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart.js: Market Chart
+            const marketCtx = document.getElementById('marketChart').getContext('2d');
+            new Chart(marketCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['아파트 및 주거단지', '기업 및 산업 시설', '학교 및 교육기관', '관공서 및 공공기관', '군부대 및 보안시설'],
+                    datasets: [{
+                        label: '주요 목표 시장 (개소)',
+                        data: [120000, 50000, 12000, 3500, 600],
+                        backgroundColor: [
+                            'rgba(249, 115, 22, 0.8)', // orange-500
+                            'rgba(168, 85, 247, 0.8)', // purple-500
+                            'rgba(20, 184, 166, 0.8)', // teal-500
+                            'rgba(59, 130, 246, 0.8)', // blue-500
+                            'rgba(156, 163, 175, 0.8)' // gray-400
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                boxWidth: 12,
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    label += context.parsed.toLocaleString('ko-KR') + ' 개소';
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Active Nav Link Highlighting on Scroll (Intersection Observer)
+            const sections = document.querySelectorAll('section');
+            
+            // Note: Reuse the 'allNavLinks' NodeList from above
+
+            const observerOptions = {
+                root: null,
+                // Adjusting rootMargin to make it easier to trigger the active state near the top of the section
+                rootMargin: '-35% 0px -65% 0px', 
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        removeActiveClass(); // Remove all
+                        
+                        allNavLinks.forEach(link => {
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Initial active state set for 'hero' section on load
+            const initialLink = document.querySelector('a[href="#hero"]');
+            if (initialLink) {
+                initialLink.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
